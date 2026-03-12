@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TKJ Second Store - Jual Beli Peralatan TKJ Bekas Berkualitas</title>
+    <meta name="description"
+        content="Toko online terpercaya untuk jual beli peralatan TKJ bekas berkualitas. Router, switch, komputer, laptop, dan aksesori networking dengan harga terbaik.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <span class="logo-icon">🔧</span>
+                    <span class="logo-text">TKJ<span class="logo-accent">Second</span></span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active">Beranda</a></li>
+                    <li><a href="#products" class="nav-link">Produk</a></li>
+                    <li><a href="#about" class="nav-link">Tentang</a></li>
+                    <li><a href="#contact" class="nav-link">Kontak</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="btn-icon" id="admin-btn" title="Admin Panel">
+                        ⚙️
+                    </button>
+                    <button class="btn-icon" id="cart-btn">
+                        🛒
+                        <span class="badge" id="cart-count">0</span>
+                    </button>
+                    <div id="user-menu" class="user-menu" style="display: none;">
+                        <button class="btn-icon" id="user-btn">
+                            👤 <span id="user-name"></span>
+                        </button>
+                        <div class="user-dropdown" id="user-dropdown">
+                            <a href="#" id="profile-link">👤 Profil</a>
+                            <a href="#" id="orders-link">📦 Pesanan Saya</a>
+                            <a href="#" id="logout-link">🚪 Logout</a>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="login-btn">Login</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content-vertical">
+                <h1 class="hero-title">
+                    Peralatan TKJ Berkualitas
+                    <span class="gradient-text">Harga Terjangkau</span>
+                </h1>
+                <p class="hero-description">
+                    Temukan router, switch, komputer, laptop, dan peralatan networking bekas berkualitas tinggi
+                    dengan harga yang ramah di kantong. Berbagai pilihan dari brand ternama!
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary btn-large"
+                        onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+                        🛒 Lihat Produk
+                    </button>
+                    <button class="btn-secondary btn-large"
+                        onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">
+                        📖 Pelajari Lebih Lanjut
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">12+</div>
+                        <div class="stat-label">Produk Tersedia</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Pelanggan Puas</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Garansi Kualitas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Kategori Produk</h2>
+            <div class="category-grid">
+                <div class="category-card" data-category="router">
+                    <div class="category-icon">🌐</div>
+                    <h3 class="category-title">Router & Switch</h3>
+                    <p class="category-description">Cisco, MikroTik, TP-Link</p>
+                </div>
+                <div class="category-card" data-category="laptop">
+                    <div class="category-icon">💻</div>
+                    <h3 class="category-title">Laptop</h3>
+                    <p class="category-description">Berbagai merek & spesifikasi</p>
+                </div>
+                <div class="category-card" data-category="pc">
+                    <div class="category-icon">🖥️</div>
+                    <h3 class="category-title">Komputer & PC</h3>
+                    <p class="category-description">PC Rakitan & Branded</p>
+                </div>
+                <div class="category-card" data-category="accessories">
+                    <div class="category-icon">🔌</div>
+                    <h3 class="category-title">Aksesori</h3>
+                    <p class="category-description">Kabel, Adaptor, Tools</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="products-header">
+                <h2 class="section-title">Produk Terbaru</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="router">Router & Switch</button>
+                    <button class="filter-btn" data-filter="laptop">Laptop</button>
+                    <button class="filter-btn" data-filter="pc">PC</button>
+                    <button class="filter-btn" data-filter="accessories">Aksesori</button>
+                </div>
+            </div>
+            <div class="product-grid" id="product-grid">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">Tentang Kami</h2>
+                    <p class="about-description">
+                        TKJ Second Store adalah platform terpercaya untuk jual beli peralatan TKJ bekas berkualitas.
+                        Kami memahami kebutuhan siswa, mahasiswa, dan profesional IT yang memerlukan peralatan
+                        networking dengan harga terjangkau.
+                    </p>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <h4>Kualitas Terjamin</h4>
+                                <p>Semua produk telah diuji dan dipastikan berfungsi dengan baik</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <h4>Harga Terbaik</h4>
+                                <p>Dapatkan harga terbaik untuk peralatan TKJ berkualitas</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <h4>Garansi</h4>
+                                <p>Garansi untuk setiap produk yang kami jual</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <span class="placeholder-icon">🏪</span>
+                        <span class="placeholder-text">TKJ Second Store</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Hubungi Kami</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <h4>Alamat</h4>
+                            <p>Jl. Teknik Komputer No. 123, Jakarta</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-text">
+                            <h4>Telepon</h4>
+                            <p>+62 812-3456-7890</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p>info@tkjsecond.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div class="contact-text">
+                            <h4>Jam Operasional</h4>
+                            <p>Senin - Sabtu: 09:00 - 17:00</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Nama</label>
+                        <input type="text" id="name" placeholder="Masukkan nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Masukkan email Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Pesan</label>
+                        <textarea id="message" rows="5" placeholder="Tulis pesan Anda" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary btn-large">Kirim Pesan</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <span class="logo-icon">🔧</span>
+                        <span class="logo-text">TKJ<span class="logo-accent">Second</span></span>
+                    </div>
+                    <p class="footer-description">
+                        Platform terpercaya untuk jual beli peralatan TKJ bekas berkualitas dengan harga terjangkau.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Link Cepat</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#products">Produk</a></li>
+                        <li><a href="#about">Tentang</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Kategori</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Router & Switch</a></li>
+                        <li><a href="#">Laptop</a></li>
+                        <li><a href="#">Komputer & PC</a></li>
+                        <li><a href="#">Aksesori</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Ikuti Kami</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘 Facebook</a>
+                        <a href="#" class="social-link">📸 Instagram</a>
+                        <a href="#" class="social-link">💬 WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TKJ Second Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Keranjang Belanja</h3>
+                <button class="modal-close" id="close-cart">&times;</button>
+            </div>
+            <div class="modal-body" id="cart-items">
+                <p class="empty-cart">Keranjang Anda kosong</p>
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total">Rp 0</span>
+                </div>
+                <button class="btn-primary btn-large">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div class="modal" id="admin-modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Admin Panel - Tambah Produk</h3>
+                <button class="modal-close" id="close-admin">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="admin-form" class="admin-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-title">Nama Produk *</label>
+                            <input type="text" id="product-title" placeholder="Contoh: Cisco Router 2901" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-category">Kategori *</label>
+                            <select id="product-category" required>
+                                <option value="">- Pilih Kategori -</option>
+                                <option value="router">Router & Switch</option>
+                                <option value="laptop">Laptop</option>
+                                <option value="pc">Komputer & PC</option>
+                                <option value="accessories">Aksesori</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-description">Deskripsi Produk *</label>
+                        <textarea id="product-description" rows="3"
+                            placeholder="Contoh: Router enterprise grade dengan performa tinggi" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-price">Harga (Rp) *</label>
+                            <input type="number" id="product-price" placeholder="Contoh: 2500000" required min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-condition">Kondisi *</label>
+                            <select id="product-condition" required>
+                                <option value="">- Pilih Kondisi -</option>
+                                <option value="Baru">Baru</option>
+                                <option value="Sangat Baik">Sangat Baik</option>
+                                <option value="Baik">Baik</option>
+                                <option value="Cukup Baik">Cukup Baik</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-image">Foto Produk</label>
+                        <div class="image-upload-container">
+                            <input type="file" id="product-image" accept="image/*">
+                            <div class="image-preview" id="image-preview">
+                                <div class="preview-placeholder">
+                                    <span class="preview-icon">📷</span>
+                                    <span class="preview-text">Klik untuk upload foto produk</span>
+                                </div>
+                            </div>
+                        </div>
+                        <small class="form-hint">Format: JPG, PNG, GIF (Max 5MB). Jika tidak upload foto, akan
+                            menggunakan icon default.</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary btn-large">Tambah Produk</button>
+                        <button type="button" class="btn-secondary btn-large" id="cancel-admin">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login</h3>
+                <button class="modal-close" id="close-login">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" placeholder="Masukkan email Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="Masukkan password Anda" required>
+                    </div>
+                    <button type="submit" class="btn-primary btn-large" style="width: 100%;">Login</button>
+                    <p class="auth-switch">
+                        Belum punya akun? <a href="#" id="show-register">Daftar disini</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Daftar Akun</h3>
+                <button class="modal-close" id="close-register">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="register-name">Nama Lengkap</label>
+                        <input type="text" id="register-name" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" placeholder="Masukkan email Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" placeholder="Minimal 6 karakter" required
+                            minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">Konfirmasi Password</label>
+                        <input type="password" id="register-confirm" placeholder="Ulangi password Anda" required>
+                    </div>
+                    <button type="submit" class="btn-primary btn-large" style="width: 100%;">Daftar</button>
+                    <p class="auth-switch">
+                        Sudah punya akun? <a href="#" id="show-login">Login disini</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Checkout</h3>
+                <button class="modal-close" id="close-checkout">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="checkout-form" class="checkout-form">
+                    <div class="checkout-section">
+                        <h4>📋 Informasi Pembeli</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkout-name">Nama Lengkap *</label>
+                                <input type="text" id="checkout-name" placeholder="Nama lengkap Anda" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-phone">Nomor Telepon *</label>
+                                <input type="tel" id="checkout-phone" placeholder="08xxxxxxxxxx" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-email">Email *</label>
+                            <input type="email" id="checkout-email" placeholder="email@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="checkout-section">
+                        <h4>📍 Alamat Pengiriman</h4>
+                        <div class="form-group">
+                            <label for="checkout-address">Alamat Lengkap *</label>
+                            <textarea id="checkout-address" rows="3" placeholder="Jalan, No. Rumah, RT/RW"
+                                required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkout-city">Kota *</label>
+                                <input type="text" id="checkout-city" placeholder="Nama kota" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-postal">Kode Pos *</label>
+                                <input type="text" id="checkout-postal" placeholder="12345" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checkout-section">
+                        <h4>💳 Metode Pembayaran</h4>
+                        <div class="payment-methods">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="transfer" required>
+                                <div class="payment-card">
+                                    <span class="payment-icon">🏦</span>
+                                    <span class="payment-label">Transfer Bank</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="ewallet" required>
+                                <div class="payment-card">
+                                    <span class="payment-icon">📱</span>
+                                    <span class="payment-label">E-Wallet</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="cod" required>
+                                <div class="payment-card">
+                                    <span class="payment-icon">💵</span>
+                                    <span class="payment-label">COD (Cash on Delivery)</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="checkout-section">
+                        <h4>🛒 Ringkasan Pesanan</h4>
+                        <div id="checkout-items" class="checkout-items"></div>
+                        <div class="checkout-total">
+                            <span>Total Pembayaran:</span>
+                            <span id="checkout-total" class="total-price">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-large" style="width: 100%;">Konfirmasi Pesanan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profile-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Profil Saya</h3>
+                <button class="modal-close" id="close-profile">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-info">
+                    <div class="profile-avatar">👤</div>
+                    <h3 id="profile-name">-</h3>
+                    <p id="profile-email">-</p>
+                    <div class="profile-stats">
+                        <div class="stat-box">
+                            <div class="stat-number" id="total-orders">0</div>
+                            <div class="stat-label">Total Pesanan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Modal -->
+    <div class="modal" id="orders-modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Pesanan Saya</h3>
+                <button class="modal-close" id="close-orders">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="orders-list" class="orders-list">
+                    <p class="empty-orders">Belum ada pesanan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

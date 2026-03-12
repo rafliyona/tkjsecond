@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Database - TKJ Second Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .button.secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .button.secondary:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .credentials {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .credential-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .credential-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .credential-label {
+            font-weight: 600;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .credential-value {
+            color: #333;
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin-top: 5px;
+            display: inline-block;
+        }
+
+        .status {
+            padding: 10px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: none;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .info-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #856404;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🗄️ Setup Database</h1>
+        <p class="subtitle">TKJ Second Store - Marketplace</p>
+
+        <div class="info-box">
+            ℹ️ Klik tombol di bawah untuk load database demo dengan 5 user dan 4 pesanan sample
+        </div>
+
+        <button class="button" onclick="loadDatabase()">
+            🚀 Load Database Sekarang
+        </button>
+
+        <button class="button secondary" onclick="window.location.href='index.html'">
+            🏠 Kembali ke Homepage
+        </button>
+
+        <div id="status" class="status"></div>
+
+        <div class="credentials">
+            <h3 style="margin-bottom: 15px; color: #333;">🔑 Akun Login</h3>
+
+            <div class="credential-item">
+                <div class="credential-label">Admin</div>
+                <div class="credential-value">admin@tkjsecond.com</div>
+                <div class="credential-value">admin123</div>
+            </div>
+
+            <div class="credential-item">
+                <div class="credential-label">Budi (2 pesanan)</div>
+                <div class="credential-value">budi@gmail.com</div>
+                <div class="credential-value">123456</div>
+            </div>
+
+            <div class="credential-item">
+                <div class="credential-label">Siti (1 pesanan)</div>
+                <div class="credential-value">siti@gmail.com</div>
+                <div class="credential-value">123456</div>
+            </div>
+
+            <div class="credential-item">
+                <div class="credential-label">Andi (1 pesanan)</div>
+                <div class="credential-value">andi@gmail.com</div>
+                <div class="credential-value">123456</div>
+            </div>
+
+            <div class="credential-item">
+                <div class="credential-label">Dewi (user baru)</div>
+                <div class="credential-value">dewi@gmail.com</div>
+                <div class="credential-value">123456</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function loadDatabase() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'status';
+            statusDiv.textContent = '⏳ Loading database...';
+
+            try {
+                // Load init-database.js
+                const script = document.createElement('script');
+                script.src = 'init-database.js';
+                script.onload = function () {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = '✅ Database berhasil diload!<br><br>Refresh halaman atau <a href="index.html" style="color: #155724; font-weight: 600;">klik disini</a> untuk ke homepage';
+                };
+                script.onerror = function () {
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = '❌ Gagal load database. Pastikan file init-database.js ada.';
+                };
+                document.head.appendChild(script);
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = '❌ Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+
+</html>
